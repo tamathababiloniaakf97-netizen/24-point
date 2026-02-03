@@ -1,0 +1,81 @@
+<view class="page-container">
+  <!-- 品牌标识区 -->
+  <view class="brand-header">
+    <image class="brand-logo" src="/images/Logo.png" mode="aspectFit"></image>
+    <view class="brand-text">
+      <text class="brand-name">爱梓天门</text>
+      <text class="brand-slogan">专注学习能力提升</text>
+    </view>
+  </view>
+
+  <view class="game-area">
+    <text class="title">🎮 24 点小游戏</text>
+
+    <!-- 题目数字区域 -->
+    <view class="numbers">
+      <view
+        wx:for="{{nums}}"
+        wx:key="index"
+        class="num-card"
+      >
+        {{item}}
+      </view>
+    </view>
+
+    <!-- 输入与操作区域 -->
+    <view class="control-area">
+      <input 
+        class="input-expression" 
+        placeholder="输入算式 (用数字和符号 +-/*)" 
+        placeholder-class="input-placeholder"
+        bindinput="onInput" 
+        value="{{expression}}"
+        type="text"
+        confirm-type="done"
+        bindconfirm="checkResult"
+      />
+      
+      <button 
+        class="btn-primary" 
+        hover-class="btn-hover" 
+        bindtap="checkResult"
+      >
+        验证结果
+      </button>
+
+      <!-- 结果展示区域 (取代 Toast) -->
+      <view class="result-box {{resultStatus}}" wx:if="{{resultMsg}}">
+        <text>{{resultMsg}}</text>
+      </view>
+
+      <view class="secondary-actions">
+        <button 
+          class="btn-secondary" 
+          hover-class="btn-hover"
+          bindtap="showAnswer"
+        >
+          查看答案
+        </button>
+
+        <button 
+          class="btn-secondary" 
+          hover-class="btn-hover"
+          bindtap="newGame"
+        >
+          换一题
+        </button>
+      </view>
+
+      <!-- 答案展示区域 -->
+      <view class="solution-box" wx:if="{{solutionMsg}}">
+        <text>{{solutionMsg}}</text>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- 版权信息区 -->
+  <view class="copyright-footer">
+    <text>© 2026 爱梓天门服务中心. All rights reserved.</text>
+  </view>
+</view>
